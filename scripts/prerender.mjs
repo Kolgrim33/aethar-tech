@@ -31,6 +31,7 @@ const jsonLd = {
         position: i + 1,
         item: {
           '@type': 'SoftwareApplication',
+          '@id': `${p.url}/#software`,
           name: p.name,
           url: p.url,
           image: `${SITE_URL}${p.icon}`,
