@@ -257,7 +257,7 @@ export default function App() {
                 <span className="rise" style={{ '--d': 0 }}>Aethar Tech</span>
               </h1>
               <p className="hero-sub rise" style={{ '--d': 1 }}>
-                Home of Moro, Centium VPN and MyCharacter AI.
+                Home of Hypora, Moro, Centium VPN and MyCharacter AI.
               </p>
               <p className="hero-lede rise" style={{ '--d': 2 }}>
                 We dream up our own products and take each one all the way from the first idea to the phone in your hand.

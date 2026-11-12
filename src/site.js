@@ -7,6 +7,22 @@ const RELEASES = 'https://github.com/Kolgrim33/aethar-tech/releases/download'
 
 export const projects = [
   {
+    id: 'hypora',
+    name: 'Hypora',
+    tagline: 'Your whole marketing team in one app.',
+    kind: 'AI marketing',
+    url: 'https://hypora.web.app',
+    icon: '/img/hypora.webp',
+    shots: ['/img/shots/hypora-1.webp', '/img/shots/hypora-2.webp', '/img/shots/hypora-3.webp'],
+    color: '#38B6F0',
+    glow: '#0B2540',
+    summary:
+      'Paste a product link or snap a photo. Hypora writes five posts in your shop’s voice, makes the images and videos, and tells you when to post, for small shops in Zimbabwe and South Africa. Start free with 30 ora every day.',
+    platforms: ['Web'],
+    category: 'BusinessApplication',
+    os: 'Web',
+  },
+  {
     id: 'moro',
     name: 'Moro',
     tagline: 'Every visit counts.',
