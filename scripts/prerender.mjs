@@ -1,9 +1,17 @@
 // Bakes the rendered page, absolute URLs and structured data into dist/,
 // so crawlers and link previews get full content without running JS.
 import { readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import { render, SITE_URL, COMPANY_LINKEDIN, projects, partnerProjects } from '../dist-ssr/entry-server.js'
 
-const today = new Date().toISOString().slice(0, 10)
+// lastmod = date of the last commit, so it only moves when the site really changes.
+let lastmod = new Date().toISOString().slice(0, 10)
+try {
+  lastmod = execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim() || lastmod
+} catch {}
+
+const names = projects.map((p) => p.name)
+const nameList = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -15,12 +23,13 @@ const jsonLd = {
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/logo-512.png`,
       sameAs: [COMPANY_LINKEDIN],
-      description: 'Independent technology company and the home of Moro, Centium VPN and MyCharacter AI.',
+      description: `Independent technology company and the home of ${nameList}.`,
     },
     {
       '@type': 'WebSite',
       name: 'Aethar Tech',
       url: `${SITE_URL}/`,
+      inLanguage: 'en',
       publisher: { '@id': `${SITE_URL}/#org` },
     },
     {
@@ -57,7 +66,7 @@ writeFileSync(
   'dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${SITE_URL}/</loc><lastmod>${lastmod}</lastmod></url>
 </urlset>
 `,
 )

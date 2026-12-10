@@ -217,7 +217,7 @@ function World({ p, index }) {
           <img
             key={src}
             src={src}
-            alt={`${p.name} screen ${i + 1}`}
+            alt={`${p.name} (${p.kind}) screenshot ${i + 1} of ${p.shots.length}`}
             width="480"
             height="853"
             loading="lazy"
