@@ -72,6 +72,22 @@ export const projects = [
     category: 'EntertainmentApplication',
     os: 'Android',
   },
+  {
+    id: 'darkscan',
+    name: 'DarkScan',
+    tagline: 'Is this website trying to trick you?',
+    kind: 'Browser extension',
+    url: 'https://darkscan.web.app',
+    icon: '/img/darkscan.webp',
+    shots: ['/img/shots/darkscan-1.webp', '/img/shots/darkscan-2.webp'],
+    color: '#E5484D',
+    glow: '#2A1316',
+    summary:
+      'Click the icon on any page and DarkScan checks it for fake countdown timers, false scarcity, pre-ticked boxes and guilt-trip buttons, then scores it from 0 to 10. It runs entirely in your browser and sends nothing anywhere. Coming soon to the Chrome Web Store.',
+    platforms: ['Chrome'],
+    category: 'BrowserApplication',
+    os: 'Chrome',
+  },
 ]
 
 // Apps we made for other organisations. They are listed, but not as our own products.
